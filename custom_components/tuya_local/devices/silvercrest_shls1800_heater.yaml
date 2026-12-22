@@ -1,0 +1,77 @@
+name: Ceramic fan heater
+products:
+  - id: 30433rqaco1yfzli
+    manufacturer: Silvercrest
+    model: SHLS 1800 A1
+entities:
+  - entity: switch
+    dps:
+      - id: 1
+        type: boolean
+        name: switch
+  - entity: select
+    translation_key: mode
+    dps:
+      - id: 5
+        type: string
+        name: option
+        mapping:
+          - dps_val: high
+            value: High (1800 W)
+          - dps_val: low
+            value: Low (1200 W)
+          - dps_val: wind
+            value: Fan only
+  - entity: switch
+    name: Tilt horizontal
+    icon: "mdi:arrow-left-right"
+    dps:
+      - id: 8
+        type: boolean
+        name: switch
+  - entity: switch
+    name: Tilt vertical
+    icon: "mdi:arrow-up-down"
+    dps:
+      - id: 101
+        type: boolean
+        name: switch
+  - entity: select
+    translation_key: timer
+    category: config
+    dps:
+      - id: 19
+        type: string
+        name: option
+        mapping:
+          - dps_val: cancel
+            value: cancel
+          - dps_val: "2h"
+            value: "2h"
+          - dps_val: "4h"
+            value: "4h"
+          - dps_val: "8h"
+            value: "8h"
+  - entity: sensor
+    translation_key: time_remaining
+    class: duration
+    category: diagnostic
+    dps:
+      - id: 20
+        type: integer
+        name: sensor
+        unit: min
+  # DP 11: on/off status reported by the heater itself (follows DP 1)
+  - entity: binary_sensor
+    name: Running
+    class: running
+    category: diagnostic
+    dps:
+      - id: 11
+        type: string
+        name: sensor
+        mapping:
+          - dps_val: "on"
+            value: true
+          - dps_val: "off"
+            value: false
